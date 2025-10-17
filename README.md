@@ -29,7 +29,10 @@ A modular, cross-platform implementation of the classic Tetris game written in C
 ```bash
 g++ -std=c++17 main.cpp -o tetris
 ./tetris
+```
 
 ### Windows (MinGW or MSVC)
+```
 g++ -std=c++17 main.cpp -o tetris.exe
 tetris.exe
+```
