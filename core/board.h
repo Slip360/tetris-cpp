@@ -28,7 +28,8 @@ public:
     /// @param piece The tetromino to place
     void placeTetromino(const Tetromino& piece);
     /// @brief Clear completed lines from the board
-    void clearLines();
+    /// @return The number of lines cleared
+    int clearLines();
 private:
     /// @brief Initialize the board with empty spaces
     void initializeBoard();
@@ -117,7 +118,8 @@ void Board::placeTetromino(const Tetromino& piece) {
     }
 }
 
-void Board::clearLines() {
+int Board::clearLines() {
+    int linesCleared = 0;
     for (int y = 0; y < BOARD_HEIGHT; ++y) {
         bool full = true;
         for (int x = 0; x < BOARD_WIDTH; ++x) {
@@ -127,6 +129,7 @@ void Board::clearLines() {
             }
         }
         if (full) {
+            ++linesCleared;
             for (int row = y; row > 0; --row)
                 for (int col = 0; col < BOARD_WIDTH; ++col)
                     grid[row][col] = grid[row - 1][col];
@@ -134,6 +137,7 @@ void Board::clearLines() {
                 grid[0][col] = ' ';
         }
     }
+    return linesCleared;
 }
 
 void Board::initializeBoard() {

@@ -26,6 +26,8 @@ private:
     Tetromino currentPiece;
     /// @brief Flag to indicate if the game is over
     bool gameOver = false;
+    /// @brief The player's score
+    int score = 0;
     /// @brief Spawns a new tetromino piece
     void spawnPiece();
     /// @brief Updates the game state
@@ -63,11 +65,15 @@ void Game::update() {
         currentPiece.y += 1;
     } else {
         board.placeTetromino(currentPiece);
-        board.clearLines();
+        int clearedLines = board.clearLines();
+        if (clearedLines > 0) {
+            score += clearedLines * 100;
+        }
         spawnPiece();
     }
  }
 
 void Game::render() {
     board.drawBoard(currentPiece);
+    std::cout << "\nScore: " << score << "\n";
 }
